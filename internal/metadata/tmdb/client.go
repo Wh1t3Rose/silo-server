@@ -792,6 +792,9 @@ func buildDiscoverQuery(mediaType string, params DiscoverParams) string {
 	if params.VoteAverageGte > 0 {
 		values.Set("vote_average.gte", strconv.FormatFloat(params.VoteAverageGte, 'f', -1, 64))
 	}
+	if params.VoteAverageLte > 0 {
+		values.Set("vote_average.lte", strconv.FormatFloat(params.VoteAverageLte, 'f', -1, 64))
+	}
 	if params.ReleaseDateGte != "" {
 		if mediaType == "tv" {
 			values.Set("first_air_date.gte", params.ReleaseDateGte)
@@ -1030,6 +1033,22 @@ func (c *Client) MediaCard(ctx context.Context, mediaType string, id int) (*Medi
 	default:
 		return nil, fmt.Errorf("tmdb: invalid media type for card: %q", mediaType)
 	}
+}
+
+// Company is a production company returned by TMDB's studio search.
+type Company struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+}
+
+func (c *Client) SearchCompanies(ctx context.Context, query string) ([]Company, error) {
+	var resp struct {
+		Results []Company `json:"results"`
+	}
+	if err := c.doGet(ctx, "/search/company?query="+url.QueryEscape(query), &resp); err != nil {
+		return nil, err
+	}
+	return resp.Results, nil
 }
 
 // WatchProvider is one streaming service TMDB knows in a region.

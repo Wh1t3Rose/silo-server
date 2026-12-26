@@ -75,6 +75,7 @@ type DiscoverParams struct {
 	SortBy           string
 	VoteCountGte     int
 	VoteAverageGte   float64
+	VoteAverageLte   float64
 	ReleaseDateGte   string
 	ReleaseDateLte   string
 	Certifications   []string

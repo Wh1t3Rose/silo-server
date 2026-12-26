@@ -179536,6 +179536,244 @@
       "value": "⟦Ŵåîţîñĝ ƒöŕ îɱþöŕţ~~~~~~~~⟧"
     }
   ],
+  "web.requests.filters.active": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "⟦"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " åçţîṽé ƒîļţéŕ~~~~~~⟧"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "⟦"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " åçţîṽé ƒîļţéŕš~~~~~~⟧"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.requests.filters.any": [
+    {
+      "type": 0,
+      "value": "⟦Åñý ļåñĝûåĝé~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.apply": [
+    {
+      "type": 0,
+      "value": "⟦Šĥöŵ ŕéšûļţš~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.ascending": [
+    {
+      "type": 0,
+      "value": "⟦Åšçéñđîñĝ~~~~⟧"
+    }
+  ],
+  "web.requests.filters.attribution": [
+    {
+      "type": 0,
+      "value": "⟦Šţŕéåɱîñĝ åṽåîļåƀîļîţý ƒŕöɱ ĴûšţŴåţçĥ ṽîå ŢṀĐƁ~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.clear": [
+    {
+      "type": 0,
+      "value": "⟦Çļéåŕ ƒîļţéŕš~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.date": [
+    {
+      "type": 0,
+      "value": "⟦Ŕéļéåšé đåţé~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.descending": [
+    {
+      "type": 0,
+      "value": "⟦Đéšçéñđîñĝ~~~~⟧"
+    }
+  ],
+  "web.requests.filters.direction": [
+    {
+      "type": 0,
+      "value": "⟦Ŕéṽéŕšé šöŕţ öŕđéŕ~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.empty": [
+    {
+      "type": 0,
+      "value": "⟦Ñö ţîţļéš ɱåţçĥ ţĥéšé ƒîļţéŕš.~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.error": [
+    {
+      "type": 0,
+      "value": "⟦Çöûļđ ñöţ ļöåđ ŕéšûļţš. Ţŕý åĝåîñ.~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.find": [
+    {
+      "type": 0,
+      "value": "⟦Ƒîñđ å šéŕṽîçé~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.first": [
+    {
+      "type": 0,
+      "value": "⟦Ƒîŕšţ åîŕ đåţé~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.genres": [
+    {
+      "type": 0,
+      "value": "⟦Ĝéñŕéš · ɱåţçĥ åļļ~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.hint": [
+    {
+      "type": 0,
+      "value": "⟦Éñţéŕ åţ ļéåšţ ţŵö ļéţţéŕš ţö šéåŕçĥ.~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.language": [
+    {
+      "type": 0,
+      "value": "⟦Öŕîĝîñåļ ļåñĝûåĝé~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.less": [
+    {
+      "type": 0,
+      "value": "⟦Šĥöŵ ļéšš~~~~⟧"
+    }
+  ],
+  "web.requests.filters.limit": [
+    {
+      "type": 0,
+      "value": "⟦Šéļéçţ ûþ ţö 20 þéŕ ĝŕöûþ.~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.max": [
+    {
+      "type": 0,
+      "value": "⟦Ṁåẋ~~⟧"
+    }
+  ],
+  "web.requests.filters.min": [
+    {
+      "type": 0,
+      "value": "⟦Ṁîñ~~⟧"
+    }
+  ],
+  "web.requests.filters.minVotes": [
+    {
+      "type": 0,
+      "value": "⟦Ṁîñîɱûɱ ṽöţéš~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.more": [
+    {
+      "type": 0,
+      "value": "⟦Šĥöŵ ɱöŕé~~~~⟧"
+    }
+  ],
+  "web.requests.filters.network": [
+    {
+      "type": 0,
+      "value": "⟦Ñéţŵöŕķš~~~~⟧"
+    }
+  ],
+  "web.requests.filters.noMatch": [
+    {
+      "type": 0,
+      "value": "⟦Ñö ɱåţçĥéš~~~~⟧"
+    }
+  ],
+  "web.requests.filters.optionsError": [
+    {
+      "type": 0,
+      "value": "⟦Çöûļđ ñöţ ļöåđ öþţîöñš.~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.providers": [
+    {
+      "type": 0,
+      "value": "⟦Šţŕéåɱîñĝ šéŕṽîçéš~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.range": [
+    {
+      "type": 0,
+      "value": "⟦Ţĥé éñđ öƒ å ŕåñĝé ɱûšţ ƀé åţ ļéåšţ îţš šţåŕţ.~~~~~~~~~~~~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.ratings": [
+    {
+      "type": 0,
+      "value": "⟦Çöñţéñţ ŕåţîñĝš (ÛŠ)~~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.region": [
+    {
+      "type": 0,
+      "value": "⟦Šţŕéåɱîñĝ ŕéĝîöñ~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.runtime": [
+    {
+      "type": 0,
+      "value": "⟦Ŕûñţîɱé (ɱîñûţéš)~~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.score": [
+    {
+      "type": 0,
+      "value": "⟦ŢṀĐƁ ûšéŕ šçöŕé~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.search": [
+    {
+      "type": 0,
+      "value": "⟦Šéåŕçĥ šţûđîöš~~~~~~⟧"
+    }
+  ],
+  "web.requests.filters.studios": [
+    {
+      "type": 0,
+      "value": "⟦Šţûđîöš~~~⟧"
+    }
+  ],
+  "web.requests.filters.unavailable": [
+    {
+      "type": 0,
+      "value": "⟦Ĥîđé åṽåîļåƀļé ţîţļéš~~~~~~~~~⟧"
+    }
+  ],
   "web.requests.hub.blockedIntro": [
     {
       "type": 0,

@@ -36,6 +36,10 @@ func (s profileBlockStore) GetProfile(_ context.Context, id string) (*userstore.
 	return s.stores.profiles[id], nil
 }
 
+func (*fakeTMDBClient) WatchProviders(context.Context, string, string) ([]tmdb.WatchProvider, error) {
+	return []tmdb.WatchProvider{{ID: 8, Name: "Netflix"}}, nil
+}
+
 // One account, two profiles: the parent may request, the kid is blocked.
 func newProfileBlockService(store *fakeStore) *Service {
 	service := newTestServiceWithTMDB(store, &fakeTMDBClient{
@@ -114,6 +118,14 @@ func TestBlockedProfileIsKeptOutOfRequestsAndDiscovery(t *testing.T) {
 		},
 		"browse network": func(s *Service, v Viewer) error {
 			_, err := s.BrowseNetwork(ctx, v, BundledNetworks[0].Slug, "", 1)
+			return err
+		},
+		"filter": func(s *Service, v Viewer) error {
+			_, err := s.FilterDiscovery(ctx, v, DiscoveryFilter{MediaType: MediaTypeMovie}, 1)
+			return err
+		},
+		"filter options": func(s *Service, v Viewer) error {
+			_, err := s.DiscoveryOptions(ctx, v, MediaTypeMovie, "US", "")
 			return err
 		},
 		"browse genre": func(s *Service, v Viewer) error {

@@ -1,0 +1,141 @@
+.requests-hub > div > [role="tablist"] {
+  position: relative;
+}
+
+.requests-hub [data-measured="true"] [role="tab"]::after {
+  display: none;
+}
+
+.request-underline {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--foreground);
+  width: var(--request-tab-width, 0px);
+  transform: translateX(var(--request-tab-x, 0px));
+}
+
+@keyframes requests-arrive {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes requests-check {
+  from {
+    opacity: 0;
+    scale: 0.65;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes requests-sort {
+  from {
+    opacity: 0.25;
+    rotate: -65deg;
+  }
+  to {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes requests-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(36px * var(--dir-sign)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes requests-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(24px * var(--dir-sign)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .request-underline {
+    transition:
+      transform 230ms var(--ease-out),
+      width 200ms var(--ease-out);
+  }
+  .requests-hub [role="tabpanel"][data-state="active"] > :first-child {
+    animation: requests-arrive 200ms var(--ease-out);
+  }
+  /* New cards animate once on insertion. Existing cards keep their identity
+     while fetching another page or changing a watchlist badge. */
+  .request-poster {
+    animation: requests-arrive 190ms var(--ease-out) backwards;
+  }
+  .request-poster:nth-child(2) {
+    animation-delay: 18ms;
+  }
+  .request-poster:nth-child(3) {
+    animation-delay: 36ms;
+  }
+  .request-poster:nth-child(4) {
+    animation-delay: 54ms;
+  }
+  .request-poster:nth-child(5) {
+    animation-delay: 72ms;
+  }
+  .request-placeholder {
+    animation-delay: 100ms;
+  }
+  .request-poster > a {
+    transition: scale 170ms var(--ease-out);
+  }
+  .request-poster > a:active {
+    scale: 0.972;
+  }
+  .request-sort-icon {
+    animation: requests-sort 190ms var(--ease-out);
+  }
+  .request-sheet[data-state="open"] {
+    animation: requests-sheet-in 240ms var(--ease-out);
+  }
+  .request-sheet[data-state="closed"] {
+    animation: requests-sheet-out 160ms var(--ease-in);
+  }
+  .request-sheet [aria-pressed] {
+    transition:
+      scale 150ms var(--ease-out),
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+  .request-sheet [aria-pressed]:active {
+    scale: 0.95;
+  }
+  .request-check {
+    animation: requests-check 200ms var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .request-sheet[data-state],
+  .request-placeholder,
+  .request-poster,
+  .request-poster *,
+  .request-sheet [aria-pressed],
+  .requests-hub [role="tab"] {
+    animation: none;
+    transition: none;
+  }
+}

@@ -173484,6 +173484,244 @@
       "value": "\u200F\u202EWaiting for import\u202C"
     }
   ],
+  "web.requests.filters.active": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 0,
+              "value": "\u200F"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "\u202E active filter\u202C"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 0,
+              "value": "\u200F"
+            },
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": "\u202E active filters\u202C"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.requests.filters.any": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EAny language\u202C"
+    }
+  ],
+  "web.requests.filters.apply": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EShow results\u202C"
+    }
+  ],
+  "web.requests.filters.ascending": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EAscending\u202C"
+    }
+  ],
+  "web.requests.filters.attribution": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStreaming availability from JustWatch via TMDB\u202C"
+    }
+  ],
+  "web.requests.filters.clear": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EClear filters\u202C"
+    }
+  ],
+  "web.requests.filters.date": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ERelease date\u202C"
+    }
+  ],
+  "web.requests.filters.descending": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EDescending\u202C"
+    }
+  ],
+  "web.requests.filters.direction": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EReverse sort order\u202C"
+    }
+  ],
+  "web.requests.filters.empty": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ENo titles match these filters.\u202C"
+    }
+  ],
+  "web.requests.filters.error": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not load results. Try again.\u202C"
+    }
+  ],
+  "web.requests.filters.find": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EFind a service\u202C"
+    }
+  ],
+  "web.requests.filters.first": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EFirst air date\u202C"
+    }
+  ],
+  "web.requests.filters.genres": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EGenres · match all\u202C"
+    }
+  ],
+  "web.requests.filters.hint": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EEnter at least two letters to search.\u202C"
+    }
+  ],
+  "web.requests.filters.language": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EOriginal language\u202C"
+    }
+  ],
+  "web.requests.filters.less": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EShow less\u202C"
+    }
+  ],
+  "web.requests.filters.limit": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESelect up to 20 per group.\u202C"
+    }
+  ],
+  "web.requests.filters.max": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMax\u202C"
+    }
+  ],
+  "web.requests.filters.min": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMin\u202C"
+    }
+  ],
+  "web.requests.filters.minVotes": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EMinimum votes\u202C"
+    }
+  ],
+  "web.requests.filters.more": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EShow more\u202C"
+    }
+  ],
+  "web.requests.filters.network": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ENetworks\u202C"
+    }
+  ],
+  "web.requests.filters.noMatch": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ENo matches\u202C"
+    }
+  ],
+  "web.requests.filters.optionsError": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ECould not load options.\u202C"
+    }
+  ],
+  "web.requests.filters.providers": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStreaming services\u202C"
+    }
+  ],
+  "web.requests.filters.range": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EThe end of a range must be at least its start.\u202C"
+    }
+  ],
+  "web.requests.filters.ratings": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EContent ratings (US)\u202C"
+    }
+  ],
+  "web.requests.filters.region": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStreaming region\u202C"
+    }
+  ],
+  "web.requests.filters.runtime": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ERuntime (minutes)\u202C"
+    }
+  ],
+  "web.requests.filters.score": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ETMDB user score\u202C"
+    }
+  ],
+  "web.requests.filters.search": [
+    {
+      "type": 0,
+      "value": "\u200F\u202ESearch studios\u202C"
+    }
+  ],
+  "web.requests.filters.studios": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EStudios\u202C"
+    }
+  ],
+  "web.requests.filters.unavailable": [
+    {
+      "type": 0,
+      "value": "\u200F\u202EHide available titles\u202C"
+    }
+  ],
   "web.requests.hub.blockedIntro": [
     {
       "type": 0,
