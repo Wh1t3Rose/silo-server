@@ -1,5 +1,6 @@
 import { RequestAppAttribution } from "@/components/RequestAppAttribution";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import "./requests-motion.css";
 import { Navigate, useSearchParams } from "react-router";
 import { Film, Info, Library, RefreshCw, Tv } from "lucide-react";
 import BrandCarousel from "@/components/BrandCarousel";
@@ -51,6 +52,10 @@ import { useSectionTitle } from "@/lib/sectionTitle";
 import { carouselCardWidthClasses } from "@/lib/uiCustomization";
 import { cn } from "@/lib/utils";
 import { numberText, useT, type MessageKey } from "@/i18n";
+
+import RequestGallery from "./RequestGallery";
+import RequestFilters from "./RequestFilters";
+import { filterParams, readFilters, type Filters } from "@/lib/requestFilters";
 
 type RequestTab = "discover" | "yours";
 type RequestGroupKey = "attention" | "on_the_way" | "in_library" | "cancelled";
@@ -137,17 +142,60 @@ function BlockedProfileRequests() {
 function RequestsTabs() {
   const t = useT();
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = normalizeRequestTab(searchParams.get("tab"));
+  const tab = normalizeRequestTab(searchParams.get("tab"));
+  const filters = readFilters(searchParams);
+  const activeTab =
+    tab === "discover" && ["movie", "series"].includes(searchParams.get("media_type") ?? "")
+      ? filters.media_type
+      : tab;
+  // Keep a single underline in the scrolling tab strip. Measure the actual
+  // translated labels, including the request count, after a fold or resize.
+  const strip = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const list = strip.current;
+    if (!list) return;
+    const current = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!current) return;
+    function measure() {
+      if (!list || !current || !current.offsetWidth) return;
+      list.style.setProperty("--request-tab-x", current.offsetLeft + "px");
+      list.style.setProperty("--request-tab-width", current.offsetWidth + "px");
+      list.dataset.measured = "true";
+    }
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    list.querySelectorAll('[role="tab"]').forEach((tab) => observer.observe(tab));
+    return () => observer.disconnect();
+  }, [activeTab]);
+
+  function apply(next: Filters) {
+    setSearchParams(filterParams(next));
+  }
   const mine = useMyMediaRequests({ limit: 100 });
   const totalMine = mine.data?.length ?? 0;
 
   function setActiveTab(value: string) {
     const next = new URLSearchParams(searchParams);
-    if (normalizeRequestTab(value) === "discover") {
-      next.delete("tab");
-    } else {
-      next.set("tab", "yours");
+    if (value === "movie" || value === "series") {
+      if (filters.media_type === value) apply(filters);
+      else
+        apply({
+          ...filters,
+          media_type: value,
+          genres: [],
+          networks: [],
+          providers: [],
+          ratings: [],
+        });
+      return;
     }
+    if (normalizeRequestTab(value) === "discover") {
+      setSearchParams(new URLSearchParams());
+      return;
+    }
+    next.set("tab", "yours");
     setSearchParams(next);
   }
 
@@ -158,29 +206,43 @@ function RequestsTabs() {
         subtitle={t("web.requests.hub.intro")}
         actions={
           // Search is the app's own search page, which lists titles to request.
-          <div className="w-[calc(100vw-2rem)] max-w-full sm:w-72">
-            <SearchBar
-              placeholder={t("web.requests.hub.search")}
-              buildSearchHref={(query) => requestSearchHref(query)}
-            />
+          <div className="w-[calc(100vw-2rem)] flex max-w-full items-center gap-2 sm:w-auto">
+            <div className="min-w-0 flex-1 sm:w-64 sm:flex-none">
+              <SearchBar
+                placeholder={t("web.requests.hub.search")}
+                buildSearchHref={(query) => requestSearchHref(query)}
+              />
+            </div>
+            {activeTab === "discover" && <RequestFilters value={filters} apply={apply} />}
           </div>
         }
       />
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-6">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="requests-hub gap-6">
         <div className={PAGE_GUTTER}>
-          <TabsList variant="line" className="border-border w-full justify-start border-b">
-            <TabsTrigger value="discover" className="flex-none px-3">
+          <TabsList
+            ref={strip}
+            variant="line"
+            className="border-border w-full justify-start overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none] [&_[role=tab]]:after:bottom-[-4px]"
+          >
+            <TabsTrigger value="discover" className="flex-none px-1.5 sm:px-3">
               {t("web.requests.hub.discover")}
             </TabsTrigger>
-            <TabsTrigger value="yours" className="flex-none px-3">
+            <TabsTrigger value="movie" className="flex-none px-2 sm:px-3">
+              {t("web.requests.browse.movies")}
+            </TabsTrigger>
+            <TabsTrigger value="series" className="flex-none px-2 sm:px-3">
+              {t("web.requests.browse.series")}
+            </TabsTrigger>
+            <TabsTrigger value="yours" className="flex-none px-1.5 sm:px-3">
               {t("web.requests.hub.yours")}
               {totalMine > 0 && (
-                <span className="bg-muted/80 text-muted-foreground ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.625rem] font-semibold tabular-nums">
+                <span className="bg-muted/80 text-muted-foreground ms-1.5 hidden h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[0.625rem] font-semibold tabular-nums min-[375px]:inline-flex">
                   {totalMine}
                 </span>
               )}
             </TabsTrigger>
+            <span aria-hidden className="request-underline" />
           </TabsList>
         </div>
 
@@ -188,6 +250,15 @@ function RequestsTabs() {
           <DiscoverTab />
         </TabsContent>
 
+        {(["movie", "series"] as const).map((kind) => (
+          <TabsContent key={kind} value={kind} className={PAGE_GUTTER}>
+            <RequestGallery
+              filters={filters}
+              apply={apply}
+              clear={() => apply({ ...readFilters(new URLSearchParams()), media_type: kind })}
+            />
+          </TabsContent>
+        ))}
         <TabsContent value="yours">
           <YoursTab
             requests={mine.data ?? []}

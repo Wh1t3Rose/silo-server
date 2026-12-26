@@ -386,6 +386,7 @@ const (
 const requestsTag = "requests"
 
 func registerRequests(reg *Registry) {
+	registerDiscoveryFilters(reg)
 	cursors := NewCursors(reg.deps.CursorSecret)
 
 	create := humaOp(http.MethodPost, Prefix+"/requests", opCreateRequest, requestsTag,

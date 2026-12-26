@@ -3,7 +3,10 @@ package apiv2
 import (
 	"cmp"
 	"context"
+	"encoding/json"
+	"net/http"
 	"slices"
+	"testing"
 	"time"
 
 	mediarequests "github.com/Silo-Server/silo-server/internal/requests"
@@ -117,6 +120,15 @@ func (f *fakeRequests) BrowseNetwork(_ context.Context, viewer mediarequests.Vie
 	panic("unused")
 }
 
+func (f *fakeRequests) FilterDiscovery(_ context.Context, v mediarequests.Viewer, filter mediarequests.DiscoveryFilter, page int) (*mediarequests.MediaPage, error) {
+	return &mediarequests.MediaPage{Page: page, TotalPages: 3}, f.record(v, "filter", filter, page)
+}
+
+func (f *fakeRequests) DiscoveryOptions(_ context.Context, v mediarequests.Viewer, kind mediarequests.MediaType, region, studio string) ([]mediarequests.DiscoveryOption, error) {
+	choices := []mediarequests.DiscoveryOption{{ID: 337, Name: "Example", LogoPath: "/service.png"}}
+	return choices, f.record(v, "options", kind, region, studio)
+}
+
 func (f *fakeRequests) BrowseGenre(_ context.Context, viewer mediarequests.Viewer, slug string, mediaType mediarequests.MediaType, sort string, page int) (*mediarequests.DiscoverBrowseResponse, error) {
 	panic("unused")
 }
@@ -184,5 +196,45 @@ func withSubmissionErrors(r *mediarequests.Request) {
 	r.LastError = `route "Movies" sends to "Radarr", which is disabled`
 	for i := range r.Targets {
 		r.Targets[i].LastError = `Post "http://radarr.lan:7878/api/v3/movie": connection refused`
+	}
+}
+
+func TestFilteredDiscoveryQuery(t *testing.T) {
+	svc := fixtureRequests()
+	h := NewHandler(requestDeps(svc))
+	path := Prefix + "/requests/discover/filter?media_type=series&genres=16&genres=18&ratings=TV-14&providers=8&min_score=6.7&page=2"
+	rec := do(t, h, http.MethodGet, path, "", requestOwner)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+	}
+	filter := svc.lastArgs[0].(mediarequests.DiscoveryFilter)
+	if svc.lastArgs[1] != 2 || !slices.Equal(filter.Genres, []int{16, 18}) || filter.MinScore != 6.7 || filter.Region != "US" || !slices.Equal(filter.Ratings, []string{"TV-14"}) {
+		t.Fatalf("filter %v", svc.lastArgs)
+	}
+}
+
+func TestFilteredDiscoverySeriesOptions(t *testing.T) {
+	svc := fixtureRequests()
+	h := NewHandler(requestDeps(svc))
+	path := Prefix + "/requests/discover/options?media_type=series&region=US"
+	rec := do(t, h, http.MethodGet, path, "", requestOwner)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+	}
+	if svc.lastCall != "options" || svc.lastArgs[0] != mediarequests.MediaTypeSeries || svc.lastArgs[1] != "US" || svc.lastArgs[2] != "" {
+		t.Fatalf("options %v", svc.lastArgs)
+	}
+	var response struct {
+		Items []struct {
+			ID       int    `json:"id"`
+			Name     string `json:"name"`
+			LogoPath string `json:"logo_path"`
+		} `json:"items"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &response); err != nil {
+		t.Fatal(err)
+	}
+	if len(response.Items) != 1 || response.Items[0].ID != 337 || response.Items[0].Name != "Example" || response.Items[0].LogoPath != "/service.png" {
+		t.Fatalf("unexpected service choices %s", rec.Body.String())
 	}
 }

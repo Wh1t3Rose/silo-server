@@ -165264,6 +165264,236 @@
       "value": "Waiting for import"
     }
   ],
+  "web.requests.filters.active": [
+    {
+      "type": 6,
+      "value": "count",
+      "options": {
+        "one": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " active filter"
+            }
+          ]
+        },
+        "other": {
+          "value": [
+            {
+              "type": 7
+            },
+            {
+              "type": 0,
+              "value": " active filters"
+            }
+          ]
+        }
+      },
+      "offset": 0,
+      "pluralType": "cardinal"
+    }
+  ],
+  "web.requests.filters.any": [
+    {
+      "type": 0,
+      "value": "Any language"
+    }
+  ],
+  "web.requests.filters.apply": [
+    {
+      "type": 0,
+      "value": "Show results"
+    }
+  ],
+  "web.requests.filters.ascending": [
+    {
+      "type": 0,
+      "value": "Ascending"
+    }
+  ],
+  "web.requests.filters.attribution": [
+    {
+      "type": 0,
+      "value": "Streaming availability from JustWatch via TMDB"
+    }
+  ],
+  "web.requests.filters.clear": [
+    {
+      "type": 0,
+      "value": "Clear filters"
+    }
+  ],
+  "web.requests.filters.date": [
+    {
+      "type": 0,
+      "value": "Release date"
+    }
+  ],
+  "web.requests.filters.descending": [
+    {
+      "type": 0,
+      "value": "Descending"
+    }
+  ],
+  "web.requests.filters.direction": [
+    {
+      "type": 0,
+      "value": "Reverse sort order"
+    }
+  ],
+  "web.requests.filters.empty": [
+    {
+      "type": 0,
+      "value": "No titles match these filters."
+    }
+  ],
+  "web.requests.filters.error": [
+    {
+      "type": 0,
+      "value": "Could not load results. Try again."
+    }
+  ],
+  "web.requests.filters.find": [
+    {
+      "type": 0,
+      "value": "Find a service"
+    }
+  ],
+  "web.requests.filters.first": [
+    {
+      "type": 0,
+      "value": "First air date"
+    }
+  ],
+  "web.requests.filters.genres": [
+    {
+      "type": 0,
+      "value": "Genres · match all"
+    }
+  ],
+  "web.requests.filters.hint": [
+    {
+      "type": 0,
+      "value": "Enter at least two letters to search."
+    }
+  ],
+  "web.requests.filters.language": [
+    {
+      "type": 0,
+      "value": "Original language"
+    }
+  ],
+  "web.requests.filters.less": [
+    {
+      "type": 0,
+      "value": "Show less"
+    }
+  ],
+  "web.requests.filters.limit": [
+    {
+      "type": 0,
+      "value": "Select up to 20 per group."
+    }
+  ],
+  "web.requests.filters.max": [
+    {
+      "type": 0,
+      "value": "Max"
+    }
+  ],
+  "web.requests.filters.min": [
+    {
+      "type": 0,
+      "value": "Min"
+    }
+  ],
+  "web.requests.filters.minVotes": [
+    {
+      "type": 0,
+      "value": "Minimum votes"
+    }
+  ],
+  "web.requests.filters.more": [
+    {
+      "type": 0,
+      "value": "Show more"
+    }
+  ],
+  "web.requests.filters.network": [
+    {
+      "type": 0,
+      "value": "Networks"
+    }
+  ],
+  "web.requests.filters.noMatch": [
+    {
+      "type": 0,
+      "value": "No matches"
+    }
+  ],
+  "web.requests.filters.optionsError": [
+    {
+      "type": 0,
+      "value": "Could not load options."
+    }
+  ],
+  "web.requests.filters.providers": [
+    {
+      "type": 0,
+      "value": "Streaming services"
+    }
+  ],
+  "web.requests.filters.range": [
+    {
+      "type": 0,
+      "value": "The end of a range must be at least its start."
+    }
+  ],
+  "web.requests.filters.ratings": [
+    {
+      "type": 0,
+      "value": "Content ratings (US)"
+    }
+  ],
+  "web.requests.filters.region": [
+    {
+      "type": 0,
+      "value": "Streaming region"
+    }
+  ],
+  "web.requests.filters.runtime": [
+    {
+      "type": 0,
+      "value": "Runtime (minutes)"
+    }
+  ],
+  "web.requests.filters.score": [
+    {
+      "type": 0,
+      "value": "TMDB user score"
+    }
+  ],
+  "web.requests.filters.search": [
+    {
+      "type": 0,
+      "value": "Search studios"
+    }
+  ],
+  "web.requests.filters.studios": [
+    {
+      "type": 0,
+      "value": "Studios"
+    }
+  ],
+  "web.requests.filters.unavailable": [
+    {
+      "type": 0,
+      "value": "Hide available titles"
+    }
+  ],
   "web.requests.hub.blockedIntro": [
     {
       "type": 0,

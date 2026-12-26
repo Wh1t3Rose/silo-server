@@ -321,6 +321,10 @@ func (s *Service) ensureCreateAllowedByCeiling(ctx context.Context, viewer Viewe
 // recomputing them would require scanning every page, and short pages are
 // benign for the carousel/browse UIs.
 func (s *Service) filterPageByCeiling(ctx context.Context, raw *tmdb.MediaPage, ceiling string) (*tmdb.MediaPage, error) {
+	return s.filterPageByRatings(ctx, raw, ceiling, nil)
+}
+
+func (s *Service) filterPageByRatings(ctx context.Context, raw *tmdb.MediaPage, ceiling string, ratings []string) (*tmdb.MediaPage, error) {
 	certs, err := s.hydrateCertifications(ctx, raw)
 	if err != nil {
 		return nil, err
@@ -332,7 +336,8 @@ func (s *Service) filterPageByCeiling(ctx context.Context, raw *tmdb.MediaPage, 
 		if err != nil || item.ID <= 0 {
 			continue
 		}
-		if access.RatingAllowed(certs[certKey{mediaType: mediaType, id: item.ID}], ceiling) {
+		rating := certs[certKey{mediaType: mediaType, id: item.ID}]
+		if (ceiling == "" || access.RatingAllowed(rating, ceiling)) && (len(ratings) == 0 || slices.Contains(ratings, rating)) {
 			filtered.Results = append(filtered.Results, item)
 		}
 	}
